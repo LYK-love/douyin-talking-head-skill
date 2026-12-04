@@ -48,3 +48,7 @@ The tests cover subtitle timing, overlap, overflow, ASS markup rejection and can
 Adapted in part from [Koki Short Video Skill](https://github.com/kokiainet/koki-short-video-skill), reviewed at commit `42c9b700f0728476472e30a66d1a3fd0bde19f7b`, and refined through a real personal editing session. [Provenance](skills/lyk-douyin-editor/references/provenance.md) records intentional differences. MIT attribution is retained in both repository and installable-skill licenses. This project is not affiliated with Koki or ChatCut.
 
 This project was written collaboratively by humans and AI.
+
+## 双封面交付
+
+完整剪辑默认包含 9:16 竖封面和 16:9 横封面，分别排版；平台另有规格时以其为准。竖封面替换视频第 0 帧，不增加时长，下一帧恢复口播。
