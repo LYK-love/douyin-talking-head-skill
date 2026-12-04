@@ -1,0 +1,14 @@
+__pycache__/
+.DS_Store
+.env*
+*.local.*
+*.mp4
+*.mov
+*.MOV
+*.wav
+*.mp3
+*.srt
+*.ass
+input/
+output/
+work/
