@@ -1,34 +1,50 @@
-# LYK Douyin Talking-Head Skill
+# LYK Douyin Video Skill
+> You can use AI to translate or explain this document and the rest of the project's documentation in your preferred language.
+>
+> 你可以使用 AI 将本文档和本项目的其他文档翻译成你偏好的语言，或为你解读其中的内容。
 
-我的抖音竖屏口播剪辑技能：自然原速、紧凑停顿、白色描边大字幕、中文语义换行和真实肤色，适合学习记录、做题日常与科研生活。
+A personal agent skill for editing Chinese talking-head recordings into Douyin-ready videos.
 
-从 2026-12-04 的实际剪辑中整理。包含按帧同步音画字幕、手机 HDR 转 SDR、大字幕及中英混排的经验。默认不加背景音乐、营销片头和固定 CTA。
+It combines independent transcription and retake decisions with natural-looking color, large burned-in captions, and compact MP4 delivery. The workflow preserves complete ideas, original footage and approved edits.
 
-## 安装
+This is an editing skill with a small subtitle utility, not an autonomous video editor, a hosted transcription service or an official ChatCut plugin. No footage, credentials, proprietary fonts or creator-specific source files are included.
 
-在 Codex 中发送：
+## Install
+
+Ask Codex:
 
 ```text
-用 $skill-installer 安装 https://github.com/LYK-love/douyin-talking-head-skill/tree/main/skills/lyk-douyin-editor
+Use $skill-installer to install the skill from
+https://github.com/LYK-love/douyin-talking-head-skill/tree/main/skills/lyk-douyin-editor
+Keep any existing installation unless I explicitly authorize replacement.
 ```
 
-## 使用
+The entire `skills/lyk-douyin-editor` folder is portable to compatible agent-skill directories. Python 3.10+ is needed only for the included subtitle utility. Actual video processing requires a working editor or FFmpeg, a suitable transcription tool and available fonts; these are not installed automatically.
+
+## Use
 
 ```text
-用 $lyk-douyin-editor 按我的抖音风格剪 ./input/recording.mov。
-保留自然语速，剪掉重复和多余停顿，使用中文大字幕。
-输出带字幕 MP4 和同版 SRT，保留后续修改所需文件。
+Use $lyk-douyin-editor to edit ./input/recording.mov for Douyin.
+Understand and transcribe it yourself. Remove failed retakes, retain the full
+meaning, preserve natural skin tone, and burn large Chinese captions into
+an upload-friendly MP4. Keep the source and editable cut/subtitle files.
 ```
 
-技能是工作指令，不自带剪辑软件、模型或云服务。文件式工作流需要 FFmpeg/ffprobe（相关处理需 zscale、tonemap、libass）及可用转录方式；也可遵循用户指定的编辑器工作流。
+The personal style defaults to original speed, natural skin texture and a source-frame cover and no unsolicited music or beauty treatment. Short single-line Chinese phrases are preferred; explicit two-line captions are the fallback. Source-aware color comparison is required for HDR conversion decisions; no single tone-mapping setting is universally correct.
 
-## 内容
+See [the skill](skills/lyk-douyin-editor/SKILL.md), [workflow and design](docs/design.md), and [subtitle CLI](docs/cli.md).
 
-- [技能入口](skills/lyk-douyin-editor/SKILL.md)
-- [技术参数与实际经验](skills/lyk-douyin-editor/references/production.md)
+## Validate
 
-公开仓库只包含通用工作流程和参数，不含原片、人像、录音、私人路径、未发布逐字稿及凭证。使用技能不等于授权发布视频。
+```sh
+python -m unittest discover -s tests -v
+python skills/lyk-douyin-editor/scripts/captions.py --help
+```
 
-参考过 [Koki Short Video Skill](https://github.com/kokiainet/koki-short-video-skill) 的组织方式；这里根据本人的实际剪辑重新编写，默认风格与其不同。
+The tests cover subtitle timing, overlap, overflow, ASS markup rejection and canvas scaling. They do not certify visual appearance, transcription accuracy or audio quality; the skill requires separate rendered-frame and available listening checks.
 
-许可证：MIT。
+## Attribution
+
+Adapted in part from [Koki Short Video Skill](https://github.com/kokiainet/koki-short-video-skill), reviewed at commit `42c9b700f0728476472e30a66d1a3fd0bde19f7b`, and refined through a real personal editing session. [Provenance](skills/lyk-douyin-editor/references/provenance.md) records intentional differences. MIT attribution is retained in both repository and installable-skill licenses. This project is not affiliated with Koki or ChatCut.
+
+This project was written collaboratively by humans and AI.
