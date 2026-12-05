@@ -5,7 +5,7 @@
 
 A personal agent skill for editing Chinese talking-head recordings into Douyin-ready videos.
 
-It combines independent transcription and retake decisions with natural-looking color, large burned-in captions, and compact MP4 delivery. The workflow preserves complete ideas, original footage and approved edits.
+It combines independent transcription and retake decisions with natural-looking color, large burned-in captions, portrait/landscape covers, and compact MP4 delivery. The workflow preserves complete ideas, original footage and approved edits.
 
 This is an editing skill with a small subtitle utility, not an autonomous video editor, a hosted transcription service or an official ChatCut plugin. No footage, credentials, proprietary fonts or creator-specific source files are included.
 
@@ -27,7 +27,9 @@ The entire `skills/lyk-douyin-editor` folder is portable to compatible agent-ski
 Use $lyk-douyin-editor to edit ./input/recording.mov for Douyin.
 Understand and transcribe it yourself. Remove failed retakes, retain the full
 meaning, preserve natural skin tone, and burn large Chinese captions into
-an upload-friendly MP4. Keep the source and editable cut/subtitle files.
+an upload-friendly MP4. Prepare portrait and landscape covers, replacing only
+the first video frame with the portrait cover. Keep the source and editable
+cut/subtitle files.
 ```
 
 The personal style defaults to original speed, natural skin texture and a source-frame cover and no unsolicited music or beauty treatment. Short single-line Chinese phrases are preferred; explicit two-line captions are the fallback. Source-aware color comparison is required for HDR conversion decisions; no single tone-mapping setting is universally correct.
@@ -52,3 +54,5 @@ This project was written collaboratively by humans and AI.
 ## 双封面交付
 
 完整剪辑默认包含 9:16 竖封面和 16:9 横封面，分别排版；平台另有规格时以其为准。竖封面替换视频第 0 帧，不增加时长，下一帧恢复口播。
+
+双封面、选帧、等待期间的独立工作和首帧验证见 [封面流程](skills/lyk-douyin-editor/references/covers.md)。交付前检查 MP4、同版 SRT、横封面、竖封面，不能仅凭生成预览宣称完成。
